@@ -5,7 +5,7 @@ The Maude Formal Environment (MFE) is an executable and highly extensible softwa
 ## Where to Start?
 
 * Installation for installation and configuration instructions.
-* Use for use instructions.
+* [Use](https://github.com/maude-team/MFE/wiki/How-to-use-the-tool) for use instructions.
 * Tools for a list of tools available in MFE's latest release.
 * Maude++ for a brief explanation on how the Maude system has been extended with new operators to handle calls to the CETA library and termination back-ends.
 
