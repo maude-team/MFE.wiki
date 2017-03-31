@@ -27,7 +27,7 @@ The information of the available back-end tools is read from the file
 
 The MFE searches for this file in maude++'s executable directory and then in the directory referenced by the shell variable MAUDE_LIB. Such a configuration file must contain one text line per tool, and with the following syntax:
 
-< name with which you will refer to the tool inside MFE > < path of the batch of the tool > < extension of the files to load >
+    < name with which you will refer to the tool inside MFE > < path of the batch of the tool > < extension of the files to load >
 
 For instance, the `mfe.config` file could look like this: 
 
