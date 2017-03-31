@@ -1,4 +1,4 @@
-# Executing Maude++ and Loading the MFE
+## Executing Maude++ and Loading the MFE
 
 Assuming that `maude` is Maude++'s executable and that `mfe.maude` is MFE's main Maude file, both in your path, the MFE can be executed with the following command:
 
