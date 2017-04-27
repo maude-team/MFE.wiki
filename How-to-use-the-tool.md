@@ -1,6 +1,6 @@
 Once the MFE is installed in your favorite platform, it is time to start using it with a very simple example. As it has been pointed out in the installation section, although all the tools come with the MFE, you only need to worry about those you are interested in. In this section we illustrate the use of the CRC and MTT tools. The CRC is completely implemented in Maude, and therefore can be executed on its official distribution. However, the MTT requires the version of Maude extended with hooks and appropriate back-end tool for the termination proofs. Please, follow the instruction in the installation section. You can still try the example below, appropriate messages will be provided when the termination proofs are attempted.
 
-We assume that MFE.zip file was unzipped in your home directory. If you have done it somewhere else, please, change the paths below.
+We assume that `MFE.zip` file was unzipped in your home directory. If you have done it somewhere else, please, change the paths below.
 
 Let us use the following command to execute Maude and load the MFE:
 
@@ -28,7 +28,7 @@ The first thing you need to keep in mind is that the MFE is built on Full Maude,
 
 Any of the tools in the environment can be used on any module loaded either in Maude or in Full Maude. To simplify things, and following our own advice, we will use parentheses everywhere.
 
-Let us consider the following specification of the natural numbers with constructors 0 and s and commutative operations `_+_` and `_*_`.
+Let us consider the following specification of the natural numbers with constructors `0` and `s` and commutative operations `_+_` and `_*_`.
 
 Note that both Maude and Full Maude automatically include in every module the predefined BOOL module. Since built-ins cannot be handled by the CRC and most of the other tools in the MFE, we use the set include BOOL off command before entering the module. If you need the booleans, the usual things to do is including TRUTH-VALUE, where the sort Bool and constants true and false are defined, but avoiding built-in operations such as `_==_` and `_=/=_`.
 
@@ -46,14 +46,14 @@ We can do this just by selecting the MTT tool and the external tool for it.
     Maude> (select external tool aprove .)
     aprove is now the current external tool.
   
-# Check of the Church-Rosser property with the CRC.
+# Check of the Church-Rosser property
 
 To select the CRC we type the following command.
 
     Maude> (select tool CRC .)
     The CRC has been set as current tool.
         
-To run the Church-Rosser check on the above module MYNAT, we may enter the following command.
+To run the Church-Rosser check on the above module `MYNAT`, we may enter the following command.
 
     Maude> (ccr MYNAT .)
 
