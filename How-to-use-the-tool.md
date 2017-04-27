@@ -46,7 +46,7 @@ We can do this just by selecting the MTT tool and the external tool for it.
     Maude> (select external tool aprove .)
     aprove is now the current external tool.
   
-# Check of the Church-Rosser property
+## Check of the Church-Rosser property
 
 To select the CRC we type the following command.
 
