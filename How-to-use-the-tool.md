@@ -30,7 +30,7 @@ Any of the tools in the environment can be used on any module loaded either in M
 
 Let us consider the following specification of the natural numbers with constructors `0` and `s` and commutative operations `_+_` and `_*_`.
 
-Note that both Maude and Full Maude automatically include in every module the predefined BOOL module. Since built-ins cannot be handled by the CRC and most of the other tools in the MFE, we use the set include BOOL off command before entering the module. If you need the booleans, the usual things to do is including TRUTH-VALUE, where the sort Bool and constants true and false are defined, but avoiding built-in operations such as `_==_` and `_=/=_`.
+Note that both Maude and Full Maude automatically include in every module the predefined `BOOL` module. Since built-ins cannot be handled by the CRC and most of the other tools in the MFE, we use the `set include BOOL off` command before entering the module. If you need the booleans, the usual things to do is including `TRUTH-VALUE`, where the sort `Bool` and constants `true` and `false` are defined, but avoiding built-in operations such as `_==_` and `_=/=_`.
 
 To simplify the interaction with the different tools, we select the tool we are interested in and enter commands for it. If we want to deal with pending proof obligations in other tools we just need to select it. We can move from one tool to another, and MFE will keep the state of the interaction with each of the tools for us. Check the commands on the [Reference](List-of-commands) section for getting the current state of the tools or asking for a list of available commands.
 
@@ -106,4 +106,4 @@ Since there are no unjoinable critical pairs, the tool can conclude that the spe
     Success: The module is therefore Church-Rosser.
     Success: The module MYNAT is Church-Rosser.
 
-Since the MTT was able to check the termination of the MNAT module, the proof of the confluence, and therefore the of Church-Rosser property, is completed.
+Since the MTT was able to check the termination of the `MNAT` module, the proof of the confluence, and therefore the of Church-Rosser property, is completed.
