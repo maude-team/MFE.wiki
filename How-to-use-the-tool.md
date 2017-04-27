@@ -1,152 +1,106 @@
-## Executing Maude++ and Loading the MFE
+Once the MFE is installed in your favorite platform, it is time to start using it with a very simple example. As it has been pointed out in the installation section, although all the tools come with the MFE, you only need to worry about those you are interested in. In this section we illustrate the use of the CRC and MTT tools. The CRC is completely implemented in Maude, and therefore can be executed on its official distribution. However, the MTT requires the version of Maude extended with hooks and appropriate back-end tool for the termination proofs. Please, follow the instruction in the installation section. You can still try the example below, appropriate messages will be provided when the termination proofs are attempted.
 
-Assuming that `maude` is Maude++'s executable and that `mfe.maude` is MFE's main Maude file, both in your path, the MFE can be executed with the following command:
+We assume that MFE.zip file was unzipped in your home directory. If you have done it somewhere else, please, change the paths below.
 
-    $maude mfe.maude
-       \||||||||||||||||||/
-    --- Welcome to Maude ---
-       /||||||||||||||||||\
-     With CETA extensions Maude-ceta 2.6
-     built: Nov 2 2011 12:54:56
-     Copyright 1997-2011 SRI International
-     Thu Jul 12 10:51:01 2012
+Let us use the following command to execute Maude and load the MFE:
 
-     Full Maude 2.6.1d July 7th 2012
+        $ maude ~/MFE/src/mfe.maude
+        \||||||||||||||||||/
+      --- Welcome to Maude ---
+        /||||||||||||||||||\
+    Maude-mfe-hooks 2.7.1 built: Aug 31 2016 12:24:20
+      With termination checker extension
+     Copyright 1997-2016 SRI International
+      Mon Sep 26 12:00:14 2016
 
-     The Maude Formal Environment 1.0 
-     Inductive Theorem Prover - July 20th 2010 
-     Sufficient Completeness Checker 2a - August 2010 
-     Church-Rosser Checker 3m - July 7th 2012 
-     Coherence Checker 3l - November 24th 2010 
-     Maude Termination Tool 1.5i - July 7th 2012
-     
-     Maude>
+     Full Maude 2.7e September 22th 2016
 
-## MFE Commands
+The Maude Formal Environment 1.0b
+   Inductive Theorem Prover - July 20th 2010
+   Sufficient Completeness Checker 2a - August 2010
+   Church-Rosser Checker 3p - August 30th 2016
+   Coherence Checker 3p - August 30th 2016
+   Maude Termination Tool 1.5j - August 11th 2014
+        
+If the Maude banner and the info of every tool has been shown, Maude has been correctly started.
 
-The MFE extends Full Maude, and therefore all the functionality of Full Maude including its commands and facilities for loading modules, theories, and views, etc., is available in the MFE.
+The first thing you need to keep in mind is that the MFE is built on Full Maude, and that all commands entered to the MFE must go between parentheses. Modules may be entered either with or without them, but you must be familiar with the way to do it. If you are not familiar with the use of Full Maude, perhaps you should give a quick read to Sections 5.1 and 5.2 of the Maude manual to have a basic idea of how using Maude modules into Full Maude, or what happens if you enter a command without parentheses to Full Maude. If you don't want to read it yet, don't worry, just make sure that all modules and commands you enter go between parentheses.
 
-The MFE also provides the following commands:
+Any of the tools in the environment can be used on any module loaded either in Maude or in Full Maude. To simplify things, and following our own advice, we will use parentheses everywhere.
 
-* `(select tool <tool-name> .)` sets the tool `<tool-name>` as active tool
-* `(MFE help .)` shows information on the commands available in the MFE
-* `(show global state .)` shows the state of the environment
+Let us consider the following specification of the natural numbers with constructors 0 and s and commutative operations _+_ and _*_.
 
-If the input (between parentheses) cannot be parsed cannot be parsed by the MFE, then it is submitted to the currently active tool. In this way, the interaction with each tool in the environment remains almost as it was before the integration.
+Note that both Maude and Full Maude automatically include in every module the predefined BOOL module. Since built-ins cannot be handled by the CRC and most of the other tools in the MFE, we use the set include BOOL off command before entering the module. If you need the booleans, the usual things to do is including TRUTH-VALUE, where the sort Bool and constants true and false are defined, but avoiding built-in operations such as _==_ and _=/=_.
 
-The user is referred to the help command or the tool documentation for further information on the tools already available in the MFE.
+To simplify the interaction with the different tools, we select the tool we are interested in and enter commands for it. If we want to deal with pending proof obligations in other tools we just need to select it. We can move from one tool to another, and MFE will keep the state of the interaction with each of the tools for us. Check the commands on the howtouse section for getting the current state of the tools or asking for a list of available commands.
 
-## Generic Tool Commands
+MTT set up.
 
-We suggest the implementation of the following commands upon the integration of a new tool in the MFE, in addition to the tool's own list of commands:
+We will complete a proof of the Church-Rosser property of the above specification. To get it, we will use the CRC tool for checking local confluence and sort-decreasingness, and the MTT for the termination proof. Since tools can submit proof obligations to corresponding tools in the environment, we can carry on our proof in the CRC. However, since the MTT will be internally used, we need to set it up, and specifically, indicate which is the external tool to be used (the name given in the mfe.config file).
 
-* `(<tool-name> help .)` shows information on the commands available in the tool.
-* `(show state .)` shows the state of the tool.
+We can do this just by selecting the MTT tool and the external tool for it.
 
-For instance, these commands are available for all tools currently available in the MFE.
+Maude> (select tool MTT .)
+The MTT has been set as current tool.
 
-## Specific Tool Commands
+Maude> (select external tool aprove .)
+aprove is now the current external tool.
+  
+Check of the Church-Rosser property with the CRC.
 
-### SCC
+To select the CRC we type the following command.
 
-Commands available in the SCC tool, for <mod-name> denoting the name of an equational theory (Sigma, E U A):
+Maude> (select tool CRC .)
+The CRC has been set as current tool.
+        
+To run the Church-Rosser check on the above module MYNAT, we may enter the following command.
 
-* `(SCC help .)` shows the commands available for the SCC
-* `(scc <mod-name> .)` checks the sufficient completeness and the freeness of constructors of the specified module
-* `(select <mod-name> .)` selects the module with the given name
-* `(submit .)` submits the sort-decreasingness assertion to the CRC and the termination assertion to the MTT for the selected module
-* `(trust .)` trusts the selected module to be sufficiently complete and to have free equational constructors
+Maude> (ccr MYNAT .)
 
-### CRC
+Church-Rosser check for MYNAT
+The following critical pairs must be proved joinable:
+  cp MYNAT4
+    s(N:MyNat +(#2:MyNat +(N:MyNat * #2:MyNat)))
+    = s(#2:MyNat +(N:MyNat +(N:MyNat * #2:MyNat))).
+	The module is sort-decreasing.
+       
+First, note that most commands are available in an abbreviated form. In this case we could have used either ccr or check Church-Rosser. Check the help of the tool for a list of available commands and their short versions.
 
-Commands available in the CRC:
+The tool gives as result the critical pairs that could not join, if any, and the a set of membership obligations for sort-decreasingness. In this case, one critical pair is given, and since no memberships are given the tool says the module is sort-decreasing. For a detailed description of the use of the CRC tool and guidelines on how to interpret the proof obligations returned, we recommend to the interested reader to take a look to at the JLAMP paper by Durán and Meseguer.
 
-* `(CRC help .)` shows the commands available for the CRC
-* `(ccr .)` / `(check Church-Rosser .)` checks the Church-Rosser property of the current module
-* `(ccr <mod-name> .)`/`(check Church-Rosser <mod-name> .)` checks the Church-Rosser property of the specified module
-* `(show cps .)` / `(show critical pairs .)` shows the critical pairs for the last check Church-Rosser command.
-* `(show all cps .)` / `(show all critical pairs .)` shows the status of all critical pairs for the last check Church-Rosser command
-* `(show mas .)` / `(show membership assertions .)` shows the membership assertions of the last check Church-Rosser command
-* `(show all mas .)` / `(show all membership assertions .)` shows the status of all membership assertions of the last check Church-Rosser command
-* `(select <mod-name> .)` sets the specified module as the current module of the CRC
+In this case we can see that the second equation for the multiplication is too general, and if we change it for the test succeeds. Note that the critical pair might also be due to _+_ not being associative. We could try to modify the specification and see what happens. Notice that the specification may be ground Church-Rosser already, and that it does not require any modification.
 
-### ChC
+Maude> (fmod MYNAT is
+          sort MyNat .
+          op 0 : -> MyNat [ctor] .
+          op s : MyNat -> MyNat [ctor] .
 
-Commands available in the ChC:
+          op _+_ : MyNat MyNat -> MyNat [comm assoc] .
+          op _*_ : MyNat MyNat -> MyNat [comm] .
 
-* `(ChC help .)` shows the commands available for the ChC
-* `(cch .)` / `(check coherence .)` checks the coherence property of the default module
-* `(cch <mod-name> .)` / `(check coherence <mod-name> .)` checks the coherence property of the specified module
-* `(cgch .)` / `(check ground coherence .)` checks the ground coherence property of the current module
-* `(cgch <mod-name> .)` / `(check ground coherence <mod-name> .)` checks the ground coherence property of the specified module
-* `(show cps .)` / `(show critical pairs .)` shows the critical pairs of the last check coherence or ground coherence command after rewritten
-* `(show all cps .)` / `(show all critical pairs .)` shows the critical pairs of the last check coherence or ground coherence command before rewritten
-* `(select <mod-name> .)` sets the specified module as the current module of the ChC
+          vars N M : MyNat .
+          eq 0 + N = N .
+          eq s(N) + M = s(N + M) .
 
-### MTT
+          eq 0 * N = 0 .
+          eq s(N) * M = M + (N * M) .
+        endfm)
+Advisory: Module MYNAT redefined.
+Introduced module MYNAT
+We can now request a new check.
 
-Commands available in the MTT:
+Maude> (check Church-Rosser .)
+The CRC for MYNAT has been reset.
+Church-Rosser check for MYNAT
+  All critical pairs have been joined.
+  The specification is locally-confluent.
+  The module is sort-decreasing.
+Since there are no unjoinable critical pairs, the tool can conclude that the specification is locally confluent. We can now attempt completing the proof by submitting the pending proof obligation. By using the submit command, the CRC will request the termination proof to the MTT.
 
-* `(MTT help .)` shows the commands available for the MTT
-* `(ct .)` / `(check termination .)` checks the termination of the current module
-* `(ct <mod-name> .)` / `(check termination <mod-name> .)` checks the termination of the specified module.
-* `(ctf .)` / `(check termination functional part .)` checks the termination of the functional part of the current module
-* `(ctf <mod-name> .)` / `(check termination functional part <mod-name> .)` checks the termination of the functional part of the specified module
-* `(show state .)` shows the state of the MTT
-* `(show proof .)` shows the termination proof for the last check termination command
-* `(select proof <module> .)` sets the specified module as the current module of the MTT
-* `(select external tool <tool> .)` sets the specified external tool as the current backend tool of the MTT (the specified <tool> must be one of the tools in your mfe.config file).
-* `(show transformation graph .)` shows the transformations available as a graph (use semicolons to enter paths, e.g., C;A;B, OS;T;B;O-L, ...).
-* `(show current path .)` shows the current checking path
-* `(select path <path> .)` sets the path to be used in termination checks (use the show-transformation-graph command for the available transformations). By default, the path for termination checks is C;U;B.
-* `(trust .)` assumes that the current module has been proved terminating
-
-### ITP
-
-Commands available in the ITP:
-
-* `(ITP help .)` shows the commands available for the ITP
-
-#### Goal commands:
-
-* `(a-inst <name> with <subs> .)` instantiates a labeled universally quantified formula with a substitution
-* `(auto .)` applies the auto strategy
-* `(cnj .)` splits a conjunction into two subgoals
-* `(cns .)` performs universal quantifier elimination
-* `(cov on <pattern> .)` applies cover set induction by assuming the module has no equational attributes in the operators
-* `(cov* on <pattern> .)` applies cover set induction and then the auto strategy by assuming the module has no equational attributes in the operators
-* `(cov-split on <pattern> split <split-patterns> .)` applies cover set induction with split patterns by assuming the module has no equational attributes in the operators
-* `(cov-split* on <pattern> split <split-patterns> .)` applies cover set induction with split patterns and then the auto strategy by assuming the module has no equational attributes in the operators
-* `(cov using <names> on <pattern> .)` applies cover set induction with alternative constructors by assuming the module has no equational attributes in the operators
-* `(cov* using <names> on <pattern> .)` applies cover set induction with alternative constructors and then the auto strategy by assuming the module has no equational attributes in the operators
-* `(cov-split using <names> on <pattern> split <split-patterns> .)` applies cover set induction with alternative constructors and split patterns by assuming the module has no equational attributes in the operators
-* `(cov-split* using <names> on <pattern> split <split-patterns> .)` applies cover set induction with alternative constructors and split patterns and then the auto command by assuming the module has no equational attributes in the operators
-* `(ctor-def <name> : A{<x>:<s>} (E{<y1>} <t1>=<x> & <cond1>)...(E{<yn>} <tn>=<x> & <condn>) .)` adds an alternative constructor declaration
-* `(ctor-term-split <var> .)` performs constructor splitting
-* `(def-equiv <p> on <var> .)` defines an equivalence relation on a commutative symbol of a sort
-* `(disable <rule-name> .)` disables an equation for rewriting
-* `(e-inst with <sub> .)` performs existential instantiation
-* `(enable <rule-name> .)` enables an equation for rewriting
-* `(equiv-propagate .)` propagates facts implied by transitivity of an equivalence relation
-* `(eq-split on <pattern> .)` instantiates universally quantified variables to better match the left hand side of the equations
-* `(eq-split* on <pattern> .)` instantiates universally quantified variables to better match the left hand side of the equations and then the auto strategy
-* `(goal <label> : <mod-name> |- <formula> .)` introduces a goal
-* `(imp .)` adds the hypothesis as equations of the module
-* `(ind on <var> .)` inducts structurally on a variable
-* `(ind* on <var> .)` inducts structurally on a variable and then applies the auto strategy
-* `(lem <name> : <formula> .)` introduces a lemma
-* `(red <term> .)` reduces a term
-* `(sel <goal-name> .)` selects a goal
-* `(set-default-constructor <name> .)`
-* `(show-all <name> .)` shows all goals in a proof
-* `(show-hyps <name> .)` shows hypothesis in a proof
-* `(show-rules with <name> .)` shows rules with a name
-* `(split on <bool-formula> .)` splits on a Boolean formula
-
-#### Proof commands:
-
-* `(new-goal <label> : <mod-name> |- <formula> .)` adds a goal
-* `(sel-proof <proof-id> .)` selects a proof
-* `(ITP show state .)` shows the state of the ITP
-* `(ITP trust <goal-name> .)` trusts a goal
-
+Maude> (submit .)
+The termination goal for the functional part of MYNAT has been submitted to MTT.
+Success: The functional part of module MYNAT is terminating.
+The functional part of module MYNAT has been checked terminating.
+Success: The module is therefore Church-Rosser.
+Success: The module MYNAT is Church-Rosser.
+Since the MTT was able to check the termination of the MNAT module, the proof of the confluence, and therefore the of Church-Rosser property, is completed.
