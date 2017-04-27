@@ -15,12 +15,12 @@ Let us use the following command to execute Maude and load the MFE:
 
      Full Maude 2.7e September 22th 2016
 
-The Maude Formal Environment 1.0b
-   Inductive Theorem Prover - July 20th 2010
-   Sufficient Completeness Checker 2a - August 2010
-   Church-Rosser Checker 3p - August 30th 2016
-   Coherence Checker 3p - August 30th 2016
-   Maude Termination Tool 1.5j - August 11th 2014
+  The Maude Formal Environment 1.0b
+     Inductive Theorem Prover - July 20th 2010
+     Sufficient Completeness Checker 2a - August 2010
+     Church-Rosser Checker 3p - August 30th 2016
+     Coherence Checker 3p - August 30th 2016
+     Maude Termination Tool 1.5j - August 11th 2014
         
 If the Maude banner and the info of every tool has been shown, Maude has been correctly started.
 
@@ -28,7 +28,7 @@ The first thing you need to keep in mind is that the MFE is built on Full Maude,
 
 Any of the tools in the environment can be used on any module loaded either in Maude or in Full Maude. To simplify things, and following our own advice, we will use parentheses everywhere.
 
-Let us consider the following specification of the natural numbers with constructors 0 and s and commutative operations _+_ and _*_.
+Let us consider the following specification of the natural numbers with constructors 0 and s and commutative operations _+_ and `_*_`.
 
 Note that both Maude and Full Maude automatically include in every module the predefined BOOL module. Since built-ins cannot be handled by the CRC and most of the other tools in the MFE, we use the set include BOOL off command before entering the module. If you need the booleans, the usual things to do is including TRUTH-VALUE, where the sort Bool and constants true and false are defined, but avoiding built-in operations such as _==_ and _=/=_.
 
