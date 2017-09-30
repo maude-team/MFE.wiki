@@ -1,6 +1,6 @@
 ## Required Files
 
-The Maude Formal Environment can be used both on the [official distribution of Maude](maude.cs.illinois.edu) or on the [Maude++ extended version](https://github.com/maude-team/maude/releases). The termination tool and sufficient completion tool require internal hooks not available in the official distribution, and therefore these tools will not be available inside the MFE if the official version of Maude is used. The rest of the tools will work normally on both versions of Maude.
+The Maude Formal Environment can be used both on the [official distribution of Maude](http://maude.cs.illinois.edu) or on the [Maude++ extended version](https://github.com/maude-team/maude/releases). The termination tool and sufficient completion tool require internal hooks not available in the official distribution, and therefore these tools will not be available inside the MFE if the official version of Maude is used. The rest of the tools will work normally on both versions of Maude.
 
 The following files, available from the Downloads section, are required to install the MFE:
 
