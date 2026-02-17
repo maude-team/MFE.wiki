@@ -1,10 +1,11 @@
 The tool is written in Maude, and therefore it is distributed as a collection of Maude files, which you'll have to load into Maude to run it. 
 
-The Maude Formal Environment can be used both on the [official distribution of Maude](http://maude.cs.illinois.edu) (or [at GitHub](https://github.com/maude-lang/Maude)) or on the [Maude++ extended version](https://maude.ucm.es/strategies/maudext/) (compiled by R. Rubio [@ningit](https://github.com/ningit) at UCM). 
-The sufficient completion tool (SCC) requires the extended version, so we strongly recommend using this version extended version. 
-On the official version, CRC and ChC are fully operational. 
+The Maude Formal Environment can be used both on the [official distribution of Maude](http://maude.cs.illinois.edu) (or [at GitHub](https://github.com/maude-lang/Maude)) or on the [Maude++ extended version](https://maude.ucm.es/strategies/maudext/).
+The extended version is compiled by R. Rubio ([@ningit](https://github.com/ningit)) from UCM, and extends the official distribution of Maude with the [CETA library](https://github.com/fadoss/ceta) (a library for Combining Equational Tree Automata), which is key for the analysis performed by the sufficient completion checker (SCC). 
+The SCC requires the extended version, so we strongly recommend using this extended version if you want to have access to all the functionality of the tools. 
+On the official version, CRC and ChC are still fully operational. 
 
-You can get the Maude files of the tool by cloning this repo or from [the releases section](https://github.com/maude-team/MFE/releases/tag/mfe-3.5.1).
+You can get the Maude files of the MFE tool by cloning this repo or from [the releases section](https://github.com/maude-team/MFE/releases/tag/mfe-3.5.1).
 
 ## Installation
 
