@@ -161,6 +161,51 @@ We can now request a new check.
 
 Since there are no unjoinable critical pairs, the tool can conclude that the specification is locally confluent. 
 A proof of termination is still required. 
+
+The SCC tool works similarly. 
+After selecting the tool, we can request the check of any available module. 
+
+    MFE> select tool SCC .
+    The SCC has been set as current tool.
+    MFE> scc MYNAT2 .
+    Sufficient completeness check for MYNAT2
+    Completeness counter-examples: none were found
+    Freeness counter-examples: none were found
+    Analysis: it is complete and it is sound
+    Ground weak termination: not proved
+    Ground sort-decreasingness: not proved
+
+Let us "forget" an equation to see how the tool responds. 
+
+    MFE> fmod MYNAT2 is
+      sort MyNat .
+      op 0 : -> MyNat [ctor] .
+      op s : MyNat -> MyNat [ctor] .
+    
+      op _+_ : MyNat MyNat -> MyNat [comm assoc] .
+      op _*_ : MyNat MyNat -> MyNat [comm] .
+    
+      vars N M : MyNat .
+      eq 0 + N = N .
+      eq s(N) + M = s(N + M) .
+    
+      eq 0 * N = 0 .
+    endfm
+
+The answer now show a counterexample, pointing to the case not covered by the equations. 
+
+    MFE> scc MYNAT2 .
+    Sufficient completeness check for MYNAT2
+    Completeness counter-examples: s (0 )* s (0 )with sort MyNat
+    Freeness counter-examples: none were found
+    Analysis: it is complete and it is sound
+    Ground weak termination: not proved
+    Ground sort-decreasingness: not proved
+
+What the tool says is that s(0) * s(0) is a simplified term which has operators not declared as constructors. 
+We could make `_*_` a constructor, of course, but the usual situation implies that the specification is missing equations defining operators. 
+In this case, the `_*_` is not well defined, and the removed equation is indeed necessary to cover that case. 
+
 <!---
 ## MTT set up
 
