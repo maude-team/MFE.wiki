@@ -1,6 +1,6 @@
 The tool is written in Maude, and therefore it is distributed as a collection of Maude files, which you'll have to load into Maude to run it. 
 
-The Maude Formal Environment can be used both on the [official distribution of Maude](http://maude.cs.illinois.edu) or on the [Maude++ extended version](https://maude.ucm.es/strategies/maudext/) (compiled by R. Rubio @ningit at UCM). 
+The Maude Formal Environment can be used both on the [official distribution of Maude](http://maude.cs.illinois.edu) (or [at GitHub](https://github.com/maude-lang/Maude)) or on the [Maude++ extended version](https://maude.ucm.es/strategies/maudext/) (compiled by R. Rubio [@ningit](https://github.com/ningit) at UCM). 
 The sufficient completion tool (SCC) requires the extended version, so we strongly recommend using this version extended version. 
 On the official version, CRC and ChC are fully operational. 
 
