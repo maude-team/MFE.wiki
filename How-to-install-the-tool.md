@@ -1,13 +1,15 @@
-The Maude Formal Environment can be used both on the [official distribution of Maude](http://maude.cs.illinois.edu) or on the [Maude++ extended version](https://maude.ucm.es/strategies/maudext/) (compiled by R. Rubio at UCM). 
+The tool is written in Maude, and therefore it is distributed as a collection of Maude files, which you'll have to load into Maude to run it. 
+
+The Maude Formal Environment can be used both on the [official distribution of Maude](http://maude.cs.illinois.edu) or on the [Maude++ extended version](https://maude.ucm.es/strategies/maudext/) (compiled by R. Rubio @ningit at UCM). 
 The sufficient completion tool (SCC) requires the extended version, so we strongly recommend using this version extended version. 
 On the official version, CRC and ChC are fully operational. 
 
-The tool is written in Maude, they are just a collection of Maude files you'll have to load into Maude. 
-You can get these files by cloning this repo or from [the releases section](https://github.com/maude-team/MFE/releases/tag/mfe-3.5.1).
+You can get the Maude files of the tool by cloning this repo or from [the releases section](https://github.com/maude-team/MFE/releases/tag/mfe-3.5.1).
 
 ## Installation
 
-Uncompress the required files to the directories of choice.
+Download the files (or the zip and uncompress it) to your directory of choice. 
+After that, you are ready to [use it](https://github.com/maude-team/MFE/wiki/How-to-use-the-tool).
 
 <!---
 The Maude Termination Tool requires the installation of external backend termination tools that follow the rules of the termination competition (the AProVE tool, in its 1.2 pre-release version is available in the Downloads section.
