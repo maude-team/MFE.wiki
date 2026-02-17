@@ -1,5 +1,3 @@
-## Required Files
-
 The Maude Formal Environment can be used both on the [official distribution of Maude](http://maude.cs.illinois.edu) or on the [Maude++ extended version](https://maude.ucm.es/strategies/maudext/) (compiled by R. Rubio at UCM). 
 The sufficient completion tool (SCC) requires the extended version, so we strongly recommend using this version extended version. 
 On the official version, CRC and ChC are fully operational. 
