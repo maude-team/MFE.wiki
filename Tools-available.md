@@ -1,4 +1,4 @@
-Three tools are available from the latest MFE's version:
+Three tools are available from the latest MFE's version (the documentation in the links below maybe out of date, please refer to the `help` commands for up to date lists of available commands and syntax):
 
 <!-- * the [Inductive Theorem Prover (ITP)](http://maude.cs.uiuc.edu/tools/itp/) -->
 * the [Sufficient Completeness Checker (SCC)](http://maude.cs.uiuc.edu/tools/scc)
