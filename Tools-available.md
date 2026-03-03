@@ -5,3 +5,5 @@ Three tools are available from the latest MFE's version:
 * the [Church-Rosser Checker (CRC)](http://maude.lcc.uma.es/CRChC/)
 * the [Coherence Checker (ChC)](http://maude.lcc.uma.es/CRChC/)
 <!-- * the [Maude Termination Tool (MTT)](http://maude.lcc.uma.es/MTT/) --> 
+
+On how to interact with other Maude tools without leaving Maude, check the [The MFE and the NuITP page](https://github.com/maude-team/MFE/wiki/The-MFE-and-the-NuITP).
